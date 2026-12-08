@@ -18,6 +18,7 @@ const status = document.querySelector("#status");
 const saveButton = document.querySelector("#save-lesson");
 const cancelEditButton = document.querySelector("#cancel-edit");
 const exportButton = document.querySelector("#export-data");
+const shareButton = document.querySelector("#share-whatsapp");
 const importButton = document.querySelector("#import-data");
 const importFile = document.querySelector("#import-file");
 
@@ -131,6 +132,13 @@ function sortLessons(items) {
 
 function showStatus(message) {
   status.textContent = message;
+}
+
+function createBackupJson() {
+  return JSON.stringify({
+    version: FORMAT_VERSION,
+    lessons: sortLessons(lessons),
+  }, null, 2);
 }
 
 function renderLessons() {
@@ -293,17 +301,50 @@ exportButton.addEventListener("click", () => {
     showStatus("There are no loaded lessons to export. Import a valid backup first.");
     return;
   }
-  const backup = JSON.stringify({
-    version: FORMAT_VERSION,
-    lessons: sortLessons(lessons),
-  }, null, 2);
-  const url = URL.createObjectURL(new Blob([backup], { type: "application/json" }));
+  const url = URL.createObjectURL(new Blob([createBackupJson()], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = "mymusicbook-backup.json";
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   showStatus("Backup exported.");
+});
+
+shareButton.addEventListener("click", () => {
+  if (!stateReady) {
+    showStatus("Your saved lessons could not be loaded. Import a valid backup before sharing.");
+    return;
+  }
+  if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+    showStatus("Clipboard access is unavailable. Open the site over HTTPS and try again.");
+    return;
+  }
+
+  let copyPromise;
+  try {
+    copyPromise = navigator.clipboard.writeText(createBackupJson());
+  } catch (error) {
+    showStatus(`Could not copy the backup JSON: ${error.message}`);
+    return;
+  }
+
+  const whatsappWindow = window.open(
+    "https://wa.me/?text=My%20Music%20Book%20lesson%20backup%20(JSON):",
+    "_blank",
+  );
+  if (whatsappWindow) {
+    whatsappWindow.opener = null;
+  }
+
+  copyPromise.then(() => {
+    showStatus(whatsappWindow
+      ? "Backup JSON copied. Choose a WhatsApp chat and paste it into the message."
+      : "Backup JSON copied, but WhatsApp did not open. Allow pop-ups and try again.");
+  }).catch((error) => {
+    showStatus(whatsappWindow
+      ? `WhatsApp opened, but the JSON could not be copied: ${error.message}`
+      : `Could not copy the JSON or open WhatsApp: ${error.message}`);
+  });
 });
 
 importButton.addEventListener("click", () => importFile.click());

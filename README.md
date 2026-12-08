@@ -5,6 +5,8 @@ video previews.
 Lessons are saved in the current browser's local storage. Use **Export JSON** to
 back them up, then **Import JSON** on another device or browser to transfer them.
 Importing replaces the lessons currently saved in that browser.
+**Share JSON via WhatsApp** copies the backup JSON and opens WhatsApp with a
+short prompt; choose a chat and paste the JSON into the message.
 
 The app is static and has no server-side storage or account sync. Different
 browsers and devices keep separate data unless you transfer a backup.
