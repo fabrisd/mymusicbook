@@ -3,9 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Hello, world! | mymusicbook</title>
+    <title>My music book</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
   </head>
   <body>
-    <h1>Hello, world!</h1>
+    <main>
+      <header>
+        <h1>My music book</h1>
+        <p>Keep notes and videos from your music lessons in one place.</p>
+      </header>
+
+      <section aria-labelledby="lesson-form-title">
+        <h2 id="lesson-form-title">Add a lesson</h2>
+        <form id="lesson-form">
+          <label for="lesson-date">Lesson date</label>
+          <input id="lesson-date" name="date" type="date" required>
+
+          <label for="lesson-notes">Notes</label>
+          <textarea id="lesson-notes" name="notes" rows="5" placeholder="What did you work on?"></textarea>
+
+          <label for="lesson-videos">YouTube video links</label>
+          <textarea id="lesson-videos" name="videos" rows="3" placeholder="Add one YouTube link per line"></textarea>
+
+          <div class="form-actions">
+            <button id="save-lesson" type="submit">Save lesson</button>
+            <button id="cancel-edit" type="button" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="lessons-title">
+        <h2 id="lessons-title">Lessons</h2>
+        <p id="empty-state">No lessons yet. Add your first lesson above.</p>
+        <ol id="lesson-list" class="lesson-list"></ol>
+      </section>
+
+      <section aria-labelledby="backup-title">
+        <h2 id="backup-title">Backup and transfer</h2>
+        <p>Lessons are saved in this browser. Export a JSON file to back them up or move them to another device.</p>
+        <div class="form-actions">
+          <button id="export-data" type="button">Export JSON</button>
+          <button id="import-data" type="button">Import JSON</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
   </body>
 </html>

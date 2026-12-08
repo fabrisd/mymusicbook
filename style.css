@@ -1,0 +1,76 @@
+body {
+  margin: 0;
+  padding: 1rem;
+  color: #111;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+section {
+  margin: 2rem 0;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.lesson-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  padding: 1rem;
+  border: 1px solid #aaa;
+}
+
+.lesson h3 {
+  margin-top: 0;
+}
+
+.lesson-notes {
+  white-space: pre-wrap;
+}
+
+.video-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.video-list iframe {
+  display: block;
+  width: 100%;
+  max-width: 35rem;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+#status:empty {
+  display: none;
+}
