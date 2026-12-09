@@ -72,6 +72,71 @@
   background: var(--color-accent);
 }
 
+.lesson-dialog {
+  width: min(42rem, calc(100% - 2rem));
+  max-height: min(48rem, calc(100% - 2rem));
+  margin: auto;
+  padding: 1.5rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+}
+
+.lesson-dialog::backdrop {
+  background: rgb(15 23 42 / 45%);
+  backdrop-filter: blur(2px);
+}
+
+.video-section {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+}
+
+.video-section summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.video-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.video-section summary::after {
+  color: var(--color-primary);
+  content: "+";
+  font-size: 1.25rem;
+}
+
+.video-section[open] summary::after {
+  content: "−";
+}
+
+.video-section-content {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 1rem 1rem;
+}
+
+.video-section iframe {
+  width: 100%;
+  max-width: 35rem;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-control);
+}
+
 #status:empty {
   display: none;
 }

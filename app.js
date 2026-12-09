@@ -46,6 +46,10 @@ const emptyState = document.querySelector("#empty-state");
 const status = document.querySelector("#status");
 const saveButton = document.querySelector("#save-lesson");
 const cancelEditButton = document.querySelector("#cancel-edit");
+const lessonDialog = document.querySelector("#lesson-dialog");
+const dialogTitle = document.querySelector("#lesson-dialog-title");
+const openLessonDialogButton = document.querySelector("#open-lesson-dialog");
+const closeLessonDialogButton = document.querySelector("#close-lesson-dialog");
 const exportButton = document.querySelector("#export-data");
 const shareButton = document.querySelector("#share-whatsapp");
 const importButton = document.querySelector("#import-data");
@@ -54,6 +58,7 @@ const importFile = document.querySelector("#import-file");
 let lessons = [];
 let stateReady = false;
 let editingId = null;
+const youtubeTitleCache = new Map();
 
 function isValidDate(value) {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -96,6 +101,32 @@ function getYouTubeVideoId(value) {
 
   const pathMatch = url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/);
   return pathMatch ? pathMatch[1] : null;
+}
+
+function loadYouTubeTitle(videoUrl) {
+  if (youtubeTitleCache.has(videoUrl)) {
+    return youtubeTitleCache.get(videoUrl);
+  }
+
+  const titleRequest = fetch(
+    `https://www.youtube.com/oembed?url=${encodeURIComponent(videoUrl)}&format=json`,
+  ).then((response) => {
+    if (!response.ok) {
+      throw new Error(`YouTube title request failed with status ${response.status}.`);
+    }
+    return response.json();
+  }).then((data) => {
+    if (!data || typeof data.title !== "string" || !data.title.trim()) {
+      throw new Error("YouTube did not return a video title.");
+    }
+    return data.title.trim();
+  }).catch((error) => {
+    youtubeTitleCache.delete(videoUrl);
+    throw error;
+  });
+
+  youtubeTitleCache.set(videoUrl, titleRequest);
+  return titleRequest;
 }
 
 function createId() {
@@ -208,11 +239,16 @@ function renderLessons() {
 
     lesson.videos.forEach((video) => {
       const videoItem = document.createElement("li");
+      const videoSection = document.createElement("details");
+      const videoTitle = document.createElement("summary");
+      const videoContent = document.createElement("div");
       const preview = document.createElement("iframe");
       const link = document.createElement("a");
       const videoId = getYouTubeVideoId(video);
-      videoItem.className = "grid gap-2";
-      preview.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
+      videoSection.className = "video-section";
+      videoTitle.textContent = "Loading YouTube title…";
+      videoContent.className = "video-section-content";
+      preview.dataset.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
       preview.title = `YouTube video preview ${videoId}`;
       preview.loading = "lazy";
       preview.className = "aspect-video w-full max-w-xl rounded-[var(--radius-control)] border-0";
@@ -224,7 +260,21 @@ function renderLessons() {
       link.rel = "noopener noreferrer";
       link.className = "text-sm font-semibold text-[var(--color-primary)] underline underline-offset-4";
       link.textContent = "Open on YouTube";
-      videoItem.append(preview, link);
+      videoSection.addEventListener("toggle", () => {
+        if (videoSection.open && !preview.hasAttribute("src")) {
+          preview.src = preview.dataset.src;
+        }
+      });
+      loadYouTubeTitle(video).then((title) => {
+        videoTitle.textContent = title;
+        preview.title = `YouTube video: ${title}`;
+      }).catch(() => {
+        videoTitle.textContent = "Video title unavailable";
+        videoTitle.title = `Could not load the YouTube title for video ${videoId}.`;
+      });
+      videoContent.append(preview, link);
+      videoSection.append(videoTitle, videoContent);
+      videoItem.append(videoSection);
       videoList.append(videoItem);
     });
 
@@ -271,8 +321,9 @@ function resetForm() {
   form.reset();
   dateInput.value = todayAsDateInputValue();
   editingId = null;
+  dialogTitle.textContent = "Add new lesson";
   saveButton.textContent = "Save lesson";
-  cancelEditButton.hidden = true;
+  cancelEditButton.textContent = "Cancel";
 }
 
 function startEditing(lesson) {
@@ -284,8 +335,10 @@ function startEditing(lesson) {
   dateInput.value = lesson.date;
   notesInput.value = lesson.notes;
   videosInput.value = lesson.videos.join("\n");
+  dialogTitle.textContent = "Edit lesson";
   saveButton.textContent = "Update lesson";
-  cancelEditButton.hidden = false;
+  cancelEditButton.textContent = "Cancel";
+  lessonDialog.showModal();
   dateInput.focus();
 }
 
@@ -324,14 +377,30 @@ form.addEventListener("submit", (event) => {
       ? lessons.map((item) => item.id === editingId ? lesson : item)
       : [...lessons, lesson];
     if (persist(nextLessons, editingId ? "Lesson updated." : "Lesson saved.")) {
-      resetForm();
+      lessonDialog.close();
     }
   } catch (error) {
     showStatus(error.message);
   }
 });
 
-cancelEditButton.addEventListener("click", resetForm);
+openLessonDialogButton.addEventListener("click", () => {
+  if (!stateReady) {
+    showStatus("Your saved data could not be loaded. Import a valid backup to continue.");
+    return;
+  }
+  resetForm();
+  lessonDialog.showModal();
+  dateInput.focus();
+});
+
+closeLessonDialogButton.addEventListener("click", () => lessonDialog.close());
+cancelEditButton.addEventListener("click", () => lessonDialog.close());
+lessonDialog.addEventListener("close", resetForm);
+lessonDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  lessonDialog.close();
+});
 
 exportButton.addEventListener("click", () => {
   if (!stateReady) {

@@ -15,8 +15,20 @@
         <p class="mt-2 max-w-xl text-[var(--color-muted)]">Keep notes and videos from your music lessons in one place.</p>
       </header>
 
-      <section class="mb-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8" aria-labelledby="lesson-form-title">
-        <h2 id="lesson-form-title" class="mb-5 text-xl font-semibold">Add a lesson</h2>
+      <section class="mb-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8" aria-labelledby="lessons-title">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="lessons-title" class="text-xl font-semibold">Lessons</h2>
+          <button class="app-button app-button-primary" id="open-lesson-dialog" type="button">Add new lesson</button>
+        </div>
+        <p id="empty-state" class="mt-4 rounded-[var(--radius-control)] bg-[var(--color-accent)] px-4 py-3 text-[var(--color-muted)]">No lessons yet. Add your first lesson above.</p>
+        <ol id="lesson-list" class="mt-4 grid gap-4"></ol>
+      </section>
+
+      <dialog class="lesson-dialog" id="lesson-dialog" aria-labelledby="lesson-dialog-title">
+        <div class="mb-5 flex items-center justify-between gap-4">
+          <h2 class="text-xl font-semibold" id="lesson-dialog-title">Add new lesson</h2>
+          <button class="app-button app-button-secondary" id="close-lesson-dialog" type="button" aria-label="Close dialog">×</button>
+        </div>
         <form id="lesson-form" class="grid gap-4">
           <div class="grid gap-2">
             <label class="text-sm font-medium" for="lesson-date">Lesson date</label>
@@ -35,16 +47,10 @@
 
           <div class="flex flex-wrap gap-2">
             <button class="app-button app-button-primary" id="save-lesson" type="submit">Save lesson</button>
-            <button class="app-button app-button-secondary" id="cancel-edit" type="button" hidden>Cancel edit</button>
+            <button class="app-button app-button-secondary" id="cancel-edit" type="button">Cancel</button>
           </div>
         </form>
-      </section>
-
-      <section class="mb-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8" aria-labelledby="lessons-title">
-        <h2 id="lessons-title" class="text-xl font-semibold">Lessons</h2>
-        <p id="empty-state" class="mt-4 rounded-[var(--radius-control)] bg-[var(--color-accent)] px-4 py-3 text-[var(--color-muted)]">No lessons yet. Add your first lesson above.</p>
-        <ol id="lesson-list" class="mt-4 grid gap-4"></ol>
-      </section>
+      </dialog>
 
       <section class="mb-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8" aria-labelledby="backup-title">
         <h2 id="backup-title" class="text-xl font-semibold">Backup and transfer</h2>
