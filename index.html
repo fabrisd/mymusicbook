@@ -4,54 +4,61 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My music book</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
   </head>
-  <body>
-    <main>
-      <header>
-        <h1>My music book</h1>
-        <p>Keep notes and videos from your music lessons in one place.</p>
+  <body class="min-h-screen bg-[var(--color-background)] px-4 py-8 text-[var(--color-text)] sm:px-6">
+    <main class="mx-auto max-w-3xl">
+      <header class="mb-8 rounded-[var(--radius-card)] bg-[var(--color-surface)] px-6 py-8 shadow-[var(--shadow-card)] sm:px-8">
+        <h1 class="text-3xl font-bold tracking-tight text-[var(--color-primary)] sm:text-4xl">My music book</h1>
+        <p class="mt-2 max-w-xl text-[var(--color-muted)]">Keep notes and videos from your music lessons in one place.</p>
       </header>
 
-      <section aria-labelledby="lesson-form-title">
-        <h2 id="lesson-form-title">Add a lesson</h2>
-        <form id="lesson-form">
-          <label for="lesson-date">Lesson date</label>
-          <input id="lesson-date" name="date" type="date" required>
+      <section class="mb-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8" aria-labelledby="lesson-form-title">
+        <h2 id="lesson-form-title" class="mb-5 text-xl font-semibold">Add a lesson</h2>
+        <form id="lesson-form" class="grid gap-4">
+          <div class="grid gap-2">
+            <label class="text-sm font-medium" for="lesson-date">Lesson date</label>
+            <input class="app-input" id="lesson-date" name="date" type="date" required>
+          </div>
 
-          <label for="lesson-notes">Notes</label>
-          <textarea id="lesson-notes" name="notes" rows="5" placeholder="What did you work on?"></textarea>
+          <div class="grid gap-2">
+            <label class="text-sm font-medium" for="lesson-notes">Notes</label>
+            <textarea class="app-input resize-y" id="lesson-notes" name="notes" rows="5" placeholder="What did you work on?"></textarea>
+          </div>
 
-          <label for="lesson-videos">YouTube video links</label>
-          <textarea id="lesson-videos" name="videos" rows="3" placeholder="Add one YouTube link per line"></textarea>
+          <div class="grid gap-2">
+            <label class="text-sm font-medium" for="lesson-videos">YouTube video links</label>
+            <textarea class="app-input resize-y" id="lesson-videos" name="videos" rows="3" placeholder="Add one YouTube link per line"></textarea>
+          </div>
 
-          <div class="form-actions">
-            <button id="save-lesson" type="submit">Save lesson</button>
-            <button id="cancel-edit" type="button" hidden>Cancel edit</button>
+          <div class="flex flex-wrap gap-2">
+            <button class="app-button app-button-primary" id="save-lesson" type="submit">Save lesson</button>
+            <button class="app-button app-button-secondary" id="cancel-edit" type="button" hidden>Cancel edit</button>
           </div>
         </form>
       </section>
 
-      <section aria-labelledby="lessons-title">
-        <h2 id="lessons-title">Lessons</h2>
-        <p id="empty-state">No lessons yet. Add your first lesson above.</p>
-        <ol id="lesson-list" class="lesson-list"></ol>
+      <section class="mb-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8" aria-labelledby="lessons-title">
+        <h2 id="lessons-title" class="text-xl font-semibold">Lessons</h2>
+        <p id="empty-state" class="mt-4 rounded-[var(--radius-control)] bg-[var(--color-accent)] px-4 py-3 text-[var(--color-muted)]">No lessons yet. Add your first lesson above.</p>
+        <ol id="lesson-list" class="mt-4 grid gap-4"></ol>
       </section>
 
-      <section aria-labelledby="backup-title">
-        <h2 id="backup-title">Backup and transfer</h2>
-        <p>Lessons are saved in this browser. Export a JSON file to back them up or move them to another device.</p>
-        <div class="form-actions">
-          <button id="export-data" type="button">Export JSON</button>
-          <button id="share-whatsapp" type="button">Share JSON via WhatsApp</button>
-          <button id="import-data" type="button">Import JSON</button>
+      <section class="mb-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-card)] sm:p-8" aria-labelledby="backup-title">
+        <h2 id="backup-title" class="text-xl font-semibold">Backup and transfer</h2>
+        <p class="mt-3 text-sm leading-6 text-[var(--color-muted)]">Lessons are saved in this browser. Export a JSON file to back them up or move them to another device.</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button class="app-button app-button-secondary" id="export-data" type="button">Export JSON</button>
+          <button class="app-button app-button-secondary" id="share-whatsapp" type="button">Share JSON via WhatsApp</button>
+          <button class="app-button app-button-secondary" id="import-data" type="button">Import JSON</button>
           <input id="import-file" type="file" accept="application/json,.json" hidden>
         </div>
-        <p>WhatsApp opens with a short message. Choose a chat and paste the copied JSON into it.</p>
+        <p class="mt-3 text-xs text-[var(--color-muted)]">WhatsApp opens with a short message. Choose a chat and paste the copied JSON into it.</p>
       </section>
 
-      <p id="status" role="status" aria-live="polite"></p>
+      <p id="status" class="mt-4 rounded-[var(--radius-control)] bg-[var(--color-accent)] px-4 py-3 text-sm text-[var(--color-muted)]" role="status" aria-live="polite"></p>
     </main>
   </body>
 </html>

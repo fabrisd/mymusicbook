@@ -11,6 +11,14 @@ short prompt; choose a chat and paste the JSON into the message.
 The app is static and has no server-side storage or account sync. Different
 browsers and devices keep separate data unless you transfer a backup.
 
+## Appearance
+
+Tailwind utilities provide the layout and responsive styling. Shared colors,
+radii, and shadows are defined in the `appearance` object at the top of
+`app.js`; changing those values updates the interface automatically. The
+matching CSS custom-property fallbacks are in `style.css` for components that
+need small custom styles such as inputs and buttons.
+
 ## Publish with GitHub Pages
 
 The site entry point is `index.html` in the repository root. To publish it,

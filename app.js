@@ -1,3 +1,32 @@
+const appearance = {
+  background: "#f4f7fb",
+  surface: "#ffffff",
+  primary: "#2563eb",
+  accent: "#eff6ff",
+  text: "#172033",
+  muted: "#64748b",
+  border: "#dbe3ef",
+  cardRadius: "1rem",
+  controlRadius: "0.65rem",
+  cardShadow: "0 12px 30px rgb(15 23 42 / 8%)",
+};
+
+function applyAppearance(theme) {
+  const root = document.documentElement;
+  root.style.setProperty("--color-background", theme.background);
+  root.style.setProperty("--color-surface", theme.surface);
+  root.style.setProperty("--color-primary", theme.primary);
+  root.style.setProperty("--color-accent", theme.accent);
+  root.style.setProperty("--color-text", theme.text);
+  root.style.setProperty("--color-muted", theme.muted);
+  root.style.setProperty("--color-border", theme.border);
+  root.style.setProperty("--radius-card", theme.cardRadius);
+  root.style.setProperty("--radius-control", theme.controlRadius);
+  root.style.setProperty("--shadow-card", theme.cardShadow);
+}
+
+applyAppearance(appearance);
+
 const STORAGE_KEY = "mymusicbook.lessons.v1";
 const FORMAT_VERSION = 1;
 const YOUTUBE_HOSTS = new Set([
@@ -157,19 +186,22 @@ function renderLessons() {
     const editButton = document.createElement("button");
     const deleteButton = document.createElement("button");
 
-    item.className = "lesson";
+    item.className = "rounded-[var(--radius-control)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4";
+    article.className = "grid gap-3";
+    heading.className = "text-lg font-semibold";
     heading.textContent = new Date(`${lesson.date}T00:00:00`).toLocaleDateString(undefined, {
       year: "numeric",
       month: "long",
       day: "numeric",
     });
     time.dateTime = lesson.date;
+    time.className = "ml-2 text-sm font-normal text-[var(--color-muted)]";
     time.textContent = lesson.date;
     heading.append(" ", time);
     article.append(heading);
 
     if (lesson.notes) {
-      notes.className = "lesson-notes";
+      notes.className = "whitespace-pre-wrap leading-6 text-[var(--color-text)]";
       notes.textContent = lesson.notes;
       article.append(notes);
     }
@@ -179,27 +211,32 @@ function renderLessons() {
       const preview = document.createElement("iframe");
       const link = document.createElement("a");
       const videoId = getYouTubeVideoId(video);
+      videoItem.className = "grid gap-2";
       preview.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
       preview.title = `YouTube video preview ${videoId}`;
       preview.loading = "lazy";
+      preview.className = "aspect-video w-full max-w-xl rounded-[var(--radius-control)] border-0";
       preview.referrerPolicy = "strict-origin-when-cross-origin";
       preview.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
       preview.allowFullscreen = true;
       link.href = video;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
+      link.className = "text-sm font-semibold text-[var(--color-primary)] underline underline-offset-4";
       link.textContent = "Open on YouTube";
       videoItem.append(preview, link);
       videoList.append(videoItem);
     });
 
-    videoList.className = "video-list";
-    actions.className = "form-actions";
+    videoList.className = "mt-2 grid gap-4";
+    actions.className = "flex flex-wrap gap-2";
     editButton.type = "button";
     editButton.textContent = "Edit";
+    editButton.className = "app-button app-button-secondary";
     editButton.addEventListener("click", () => startEditing(lesson));
     deleteButton.type = "button";
     deleteButton.textContent = "Delete";
+    deleteButton.className = "app-button app-button-secondary";
     deleteButton.addEventListener("click", () => deleteLesson(lesson.id));
     actions.append(editButton, deleteButton);
 
